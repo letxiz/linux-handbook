@@ -1,5 +1,10 @@
 # Linux Handbook
 
+<p align="center">
+	<a href="./README.md">🇺🇸 English</a> |
+	<a href="./README.pt-BR.md">🇧🇷 Português Brasileiro</a>
+</p>
+
 ![Status](https://img.shields.io/badge/status-active_learning-2ea44f)
 ![Focus](https://img.shields.io/badge/focus-linux%20%7C%20automation%20%7C%20devops-blue)
 ![Docs](https://img.shields.io/badge/docs-handbook-informational)
@@ -30,7 +35,7 @@ The handbook is organized from foundational topics to advanced operations:
 ### Core Linux Foundations
 - Linux fundamentals and filesystem navigation
 - Permissions, ownership, and access control
-- Users and groups administration
+- User and group administration
 - Process and service basics
 
 ### Shell and Bash Scripting
@@ -61,11 +66,12 @@ The handbook is organized from foundational topics to advanced operations:
 ## Planned Project Structure
 The repository follows a simple topic-based layout and will evolve as the handbook grows.
 
-Current state: the repository currently contains only the `README.md` file.
+Current state: the repository currently contains `README.md` and `README.pt-BR.md`.
 
 ```text
 linux-handbook/
 |-- README.md
+|-- README.pt-BR.md
 |-- basics/
 |-- bash/
 |-- automation/
@@ -76,9 +82,9 @@ linux-handbook/
 |-- moodle/
 |-- infrastructure/
 `-- troubleshooting/
-The repository will follow a simple topic-based layout as the content grows.
-
 ```
+
+The repository will follow a simple topic-based layout as the content grows.
 
 ## Learning Philosophy
 
@@ -89,7 +95,7 @@ This handbook is built around a practical progression:
 - Document what worked and why
 - Reuse it as an operational reference
 
-The focus is not only learning concepts, but applying them in real operational contexts.
+The focus is not only on learning concepts but also on applying them in real operational contexts.
 
 ## Goals
 

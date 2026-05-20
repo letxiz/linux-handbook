@@ -21,6 +21,7 @@ Use it whenever you want to confirm where you are in the filesystem.
 Lists the contents of the current directory.
 
 ```bash
+
 ls
 ls -a
 ls -l

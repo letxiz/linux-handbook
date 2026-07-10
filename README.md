@@ -1,77 +1,72 @@
 # Linux Handbook
 
-<p align="center">
-	<a href="./README.md">🇺🇸 English</a> |
-	<a href="./README.pt-BR.md">🇧🇷 Português Brasileiro</a>
-</p>
-
+ 
 ![Status](https://img.shields.io/badge/status-active_learning-2ea44f)
 ![Focus](https://img.shields.io/badge/focus-linux%20%7C%20automation%20%7C%20devops-blue)
 ![Docs](https://img.shields.io/badge/docs-handbook-informational)
 
-## Introduction
+## Introdução
 
-Linux Handbook is an open technical repository for documenting Linux studies and practical operations.
+Linux Handbook é um repositório técnico aberto para documentar estudos de Linux e operações práticas.
 
-It starts with beginner concepts and expands into advanced Linux administration, Bash scripting, automation, DevOps workflows, and infrastructure practices.
+Ele começa com conceitos iniciais e evolui para administração Linux avançada, scripts Bash, automação, fluxos DevOps e práticas de infraestrutura.
 
-The goal is to serve both as:
-- A structured **learning journey**
-- A practical **technical reference** for real environments
+O objetivo é servir como:
+- Uma **jornada de aprendizado** estruturada
+- Uma **referência técnica** prática para ambientes reais
 
-Whether you are new to Linux or already working with servers, the content is designed to be clear, practical, and reusable.
+Seja você iniciante em Linux ou alguém que já trabalha com servidores, o conteúdo foi pensado para ser claro, prático e reutilizável.
 
-## Why This Repository?
+## Por Que Este Repositório?
 
-- To turn study notes into a maintainable, versioned handbook
-- To connect theory with real operational examples
-- To keep Linux, scripting, and infrastructure knowledge in one place
-- To build a reference that is useful for both learning and day-to-day operations
+- Transformar anotações de estudo em um handbook versionado e sustentável
+- Conectar teoria com exemplos operacionais reais
+- Manter conhecimentos de Linux, scripts e infraestrutura em um único lugar
+- Construir uma referência útil para estudo e para a operação do dia a dia
 
-## Topics Covered
+## Tópicos Abordados
 
-The handbook is organized from foundational topics to advanced operations:
+O handbook é organizado de fundamentos para operações avançadas:
 
-### Core Linux Foundations
-- Linux fundamentals and filesystem navigation
-- Permissions, ownership, and access control
-- User and group administration
-- Process and service basics
+### Fundamentos Essenciais de Linux
+- Fundamentos de Linux e navegação no sistema de arquivos
+- Permissões, propriedade e controle de acesso
+- Administração de usuários e grupos
+- Conceitos básicos de processos e serviços
 
-### Shell and Bash Scripting
-- Bash scripting fundamentals
-- Variables, conditionals, loops, and functions
-- Script reliability, logging, and troubleshooting
+### Shell e Scripts Bash
+- Fundamentos de scripts Bash
+- Variáveis, condicionais, loops e funções
+- Confiabilidade de scripts, logs e solução de problemas
 
-### Automation and Scheduling
-- Automation with shell scripts
-- Cron jobs and routine task scheduling
-- Maintenance and repeatable operational workflows
+### Automação e Agendamento
+- Automação com scripts shell
+- Cron jobs e agendamento de tarefas rotineiras
+- Manutenção e fluxos operacionais repetíveis
 
-### Infrastructure and Operations
-- SSH access and operational security basics
-- Monitoring scripts and health checks
-- Troubleshooting Linux operational issues
-- Infrastructure notes and runbook-style references
+### Infraestrutura e Operações
+- Acesso SSH e fundamentos de segurança operacional
+- Scripts de monitoramento e health checks
+- Solução de problemas operacionais em Linux
+- Notas de infraestrutura e referências em estilo runbook
 
-### Platform and Service Administration
-- Moodle administration practices
-- Moodle migration and service operations
+### Administração de Plataforma e Serviços
+- Práticas de administração Moodle
+- Migração de Moodle e operação de serviços
 
-### DevOps and Tooling
-- Docker usage in practical workflows
-- Git fundamentals and collaboration practices
-- Real-world operational examples across topics
+### DevOps e Ferramentas
+- Uso de Docker em fluxos práticos
+- Fundamentos de Git e práticas de colaboração
+- Exemplos operacionais do mundo real entre os tópicos
 
-## Planned Project Structure
-The repository follows a simple topic-based layout and will evolve as the handbook grows.
+## Estrutura Planejada do Projeto
+O repositório segue uma estrutura simples baseada em tópicos e evoluirá conforme o handbook crescer.
 
-Current state: the repository currently contains `README.md` and `README.pt-BR.md`.
+Estado atual: o repositório atualmente contém `README.md`.
 
 ```text
 linux-handbook/
 |-- README.md
-|-- README.pt-BR.md
 |-- basics/
 |-- bash/
 |-- automation/
@@ -84,52 +79,52 @@ linux-handbook/
 `-- troubleshooting/
 ```
 
-The repository will follow a simple topic-based layout as the content grows.
+O repositório seguirá uma estrutura simples baseada em tópicos conforme o conteúdo crescer.
 
-## Learning Philosophy
+## Filosofia de Aprendizado
 
-This handbook is built around a practical progression:
+Este handbook foi construído com base em uma progressão prática:
 
-- Learn the concept
-- Apply it with commands or scripts
-- Document what worked and why
-- Reuse it as an operational reference
+- Aprender o conceito
+- Aplicar com comandos ou scripts
+- Documentar o que funcionou e por que
+- Reutilizar como referência operacional
 
-The focus is not only on learning concepts but also on applying them in real operational contexts.
+O foco não é apenas aprender conceitos, mas aplicá-los em contextos operacionais reais.
 
-## Goals
+## Objetivos
 
-Key goals of the project:
+Objetivos principais do projeto:
 
-- Build a strong Linux foundation from beginner to advanced levels
-- Document repeatable administration and troubleshooting workflows
-- Develop reliable Bash and automation references
-- Consolidate Moodle and infrastructure operational knowledge
-- Maintain a long-term, operations-oriented handbook
+- Construir uma base sólida de Linux do nível iniciante ao avançado
+- Documentar fluxos repetíveis de administração e solução de problemas
+- Desenvolver referências confiáveis de Bash e automação
+- Consolidar conhecimento operacional de Moodle e infraestrutura
+- Manter um handbook de longo prazo orientado a operações
 
-## Technologies & Tools
+## Tecnologias e Ferramentas
 
-Technologies and tools covered in this repository:
+Tecnologias e ferramentas abordadas neste repositório:
 
 - Linux
 - Bash
-- Automation scripts
+- Scripts de automação
 - Cron
 - SSH
 - Docker
 - Git
-- Monitoring scripts
-- Moodle administration and migration
-- Infrastructure and troubleshooting documentation
+- Scripts de monitoramento
+- Administração e migração de Moodle
+- Documentação de infraestrutura e solução de problemas
 
 ## Status
 
-This repository is **active and continuously evolving**.
+Este repositório está **ativo e em evolução contínua**.
 
-- Current focus: consolidating beginner and intermediate topics
-- Next focus: deeper automation, DevOps, and infrastructure operations
-- Direction: a practical Linux handbook for long-term operational use
+- Foco atual: consolidação de tópicos iniciantes e intermediários
+- Próximo foco: automação avançada, DevOps e operações de infraestrutura
+- Direção: um handbook Linux prático para uso operacional de longo prazo
 
 ---
 
-Linux Handbook is maintained as a living reference: study-driven, operationally grounded, and built for continuous improvement.
+Linux Handbook é mantido como uma referência viva: guiado por estudo, fundamentado em operação e construído para melhoria contínua.

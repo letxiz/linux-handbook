@@ -1,197 +1,198 @@
-# Permissions
+drwxr-xr-x
+# Permissões
 
-Linux permissions define who can access files and directories, and what actions they are allowed to perform.
+As permissões no Linux definem quem pode acessar arquivos e diretórios, e quais ações são permitidas.
 
-They are a core part of Linux security and access control. By assigning permissions correctly, a system can protect data, limit unwanted changes, and control how users and services interact with files.
-
----
-
-## 1. What Linux Permissions Are
-
-In Linux, every file and directory has a permission set.
-
-These permissions determine:
-
-- who can read a file
-- who can modify a file
-- who can execute a file as a program
-- who can enter or manage a directory
-
-Permissions help Linux enforce basic security rules across users, groups, applications, and system processes.
-
-In practical terms, permissions are important because they:
-
-- protect sensitive files
-- prevent accidental changes
-- control shared access
-- improve system security
+Elas são uma parte central da segurança e do controle de acesso. Ao atribuir permissões corretamente, o sistema protege dados, limita alterações indesejadas e controla como usuários e serviços interagem com arquivos.
 
 ---
 
-## 2. Permission Types
+## 1. O que são permissões no Linux
 
-Linux uses three basic permission types:
+No Linux, cada arquivo e diretório possui um conjunto de permissões.
 
-| Symbol | Name | Meaning for Files | Meaning for Directories |
+Essas permissões determinam:
+
+- quem pode ler um arquivo
+- quem pode modificar um arquivo
+- quem pode executar um arquivo como programa
+- quem pode entrar ou gerenciar um diretório
+
+As permissões ajudam o Linux a aplicar regras básicas de segurança entre usuários, grupos, aplicações e processos do sistema.
+
+Na prática, permissões são importantes porque:
+
+- protegem arquivos sensíveis
+- previnem alterações acidentais
+- controlam acessos compartilhados
+- melhoram a segurança do sistema
+
+---
+
+## 2. Tipos de permissão
+
+O Linux usa três permissões básicas:
+
+| Símbolo | Nome | Significado para arquivos | Significado para diretórios |
 | --- | --- | --- | --- |
-| `r` | Read | View the contents of a file | List directory contents |
-| `w` | Write | Modify or overwrite a file | Create, remove, or rename items inside the directory |
-| `x` | Execute | Run the file as a program or script | Enter the directory with commands like `cd` |
+| `r` | Leitura | Ver o conteúdo do arquivo | Listar o conteúdo do diretório |
+| `w` | Gravação | Modificar ou sobrescrever o arquivo | Criar, remover ou renomear itens no diretório |
+| `x` | Execução | Executar o arquivo como programa ou script | Entrar no diretório com comandos como `cd` |
 
-### Practical Examples
+### Exemplos práticos
 
-- `r` on a file allows a user to open and read it
-- `w` on a file allows a user to edit it
-- `x` on a file allows a user to run it if it is executable
-- `r` on a directory allows a user to view its contents
-- `w` on a directory allows a user to add or remove files, depending on ownership and other rules
-- `x` on a directory allows a user to access it
+- `r` em arquivo permite abrir e ler
+- `w` em arquivo permite editar
+- `x` em arquivo permite executar (se for executável)
+- `r` em diretório permite ver seu conteúdo
+- `w` em diretório permite adicionar ou remover arquivos (depende de propriedade)
+- `x` em diretório permite acessá-lo
 
-Example:
+Exemplo de uso:
 
 ```bash
 ./script.sh
 ```
 
-This command only works if the file has execute permission.
+Esse comando só funciona se o arquivo tiver permissão de execução.
 
 ---
 
-## 3. Viewing Permissions
+## 3. Visualizando permissões
 
-The most common way to check permissions in Linux is with:
+A forma mais comum de checar permissões é com:
 
 ```bash
 ls -l
 ```
 
-This command shows a long listing format, including permissions, ownership, size, and modification time.
+Esse comando mostra uma listagem detalhada, incluindo permissões, dono, tamanho e data de modificação.
 
-Example output:
+Exemplo de saída:
 
 ```txt
 -rw-r--r-- 1 leticia developers 1200 May 20 10:30 file.txt
 ```
 
-Each part of the output has a meaning:
+Cada parte tem um significado:
 
-| Field | Example | Meaning |
+| Campo | Exemplo | Significado |
 | --- | --- | --- |
-| Permission string | `-rw-r--r--` | File type and permissions |
-| Link count | `1` | Number of hard links |
-| Owner | `leticia` | User who owns the file |
-| Group | `developers` | Group associated with the file |
-| Size | `1200` | File size in bytes |
-| Date | `May 20 10:30` | Last modification time |
-| Name | `file.txt` | File name |
+| String de permissões | `-rw-r--r--` | Tipo e permissões do arquivo |
+| Número de links | `1` | Número de hard links |
+| Dono | `leticia` | Usuário proprietário do arquivo |
+| Grupo | `developers` | Grupo associado ao arquivo |
+| Tamanho | `1200` | Tamanho em bytes |
+| Data | `May 20 10:30` | Data da última modificação |
+| Nome | `file.txt` | Nome do arquivo |
 
-For beginners, the most important field is the first one, because it shows both the file type and the permission structure.
+Para iniciantes, o campo mais importante é a primeira string, pois mostra tipo e estrutura de permissões.
 
-In practice, `ls -l` is useful when you want to:
+Em prática, `ls -l` é útil para:
 
-- check whether a file is executable
-- confirm who owns a file
-- verify which group is assigned to it
-- troubleshoot "permission denied" errors
+- verificar se um arquivo é executável
+- confirmar o proprietário de um arquivo
+- checar qual grupo está associado
+- solucionar erros de "permission denied"
 
 ---
 
-## 4. Understanding Permission Structure
+## 4. Entendendo a string de permissões
 
-The permission string has 10 characters.
+A string de permissões tem 10 caracteres.
 
-Example:
+Exemplo:
 
 ```txt
 -rw-r--r--
 ```
 
-Breakdown:
+Divisão:
 
-| Position | Example | Meaning |
+| Posição | Exemplo | Significado |
 | --- | --- | --- |
-| 1 | `-` | File type |
-| 2-4 | `rw-` | Owner permissions |
-| 5-7 | `r--` | Group permissions |
-| 8-10 | `r--` | Other users permissions |
+| 1 | `-` | Tipo de entrada (arquivo/diretório) |
+| 2-4 | `rw-` | Permissões do dono |
+| 5-7 | `r--` | Permissões do grupo |
+| 8-10 | `r--` | Permissões de outros usuários |
 
-### File Type
+### Tipo de entrada
 
-The first character shows whether the entry is a file or directory:
+O primeiro caractere indica se é arquivo ou diretório:
 
-- `-` = regular file
-- `d` = directory
+- `-` = arquivo regular
+- `d` = diretório
 
-Examples:
+Exemplos:
 
 ```txt
 -rw-r--r--
 drwxr-xr-x
 ```
 
-### Owner, Group, and Others
+### Dono, Grupo e Outros
 
-Linux permissions are divided into three access classes:
+As permissões são divididas em três classes:
 
-- Owner: the user who owns the file
-- Group: users who belong to the assigned group
-- Others: all other users on the system
+- Dono: usuário proprietário
+- Grupo: usuários do grupo associado
+- Outros: todos os demais usuários
 
-For `-rw-r--r--`:
+Para `-rw-r--r--`:
 
-- Owner can read and write
-- Group can only read
-- Others can only read
+- Dono pode ler e escrever
+- Grupo pode somente ler
+- Outros podem somente ler
 
 ---
 
-## 5. Using chmod
+## 5. Usando chmod
 
-The `chmod` command changes file or directory permissions.
+O comando `chmod` altera permissões de arquivos ou diretórios.
 
-### Symbolic Mode
+### Modo simbólico
 
-Example:
+Exemplo:
 
 ```bash
 chmod +x script.sh
 ```
 
-This adds execute permission to the file.
+Isso adiciona permissão de execução ao arquivo.
 
-Common symbolic patterns:
+Padrões simbólicos comuns:
 
-- `chmod +x script.sh` adds execute permission
-- `chmod -w file.txt` removes write permission
-- `chmod u+x script.sh` adds execute permission for the owner only
+- `chmod +x script.sh` adiciona execução
+- `chmod -w file.txt` remove gravação
+- `chmod u+x script.sh` adiciona execução apenas para o dono
 
-### Numeric Mode
+### Modo numérico
 
-Example:
+Exemplo:
 
 ```bash
 chmod 755 script.sh
 ```
 
-Numeric permissions are based on these values:
+Os valores numéricos são:
 
-- `4` = read
-- `2` = write
-- `1` = execute
+- `4` = leitura
+- `2` = escrita
+- `1` = execução
 
-The three digits represent:
+Os três dígitos representam:
 
-- first digit: owner
-- second digit: group
-- third digit: others
+- primeiro: dono
+- segundo: grupo
+- terceiro: outros
 
-| Numeric Mode | Meaning |
+| Modo numérico | Significado |
 | --- | --- |
-| `777` | Owner, group, and others can read, write, and execute |
-| `755` | Owner can read, write, execute; group and others can read and execute |
-| `644` | Owner can read and write; group and others can only read |
+| `777` | Dono, grupo e outros podem ler, escrever e executar |
+| `755` | Dono pode ler, escrever, executar; grupo e outros podem ler e executar |
+| `644` | Dono pode ler e escrever; grupo e outros só podem ler |
 
-Examples:
+Exemplos:
 
 ```bash
 chmod 777 shared-script.sh
@@ -199,84 +200,84 @@ chmod 755 deploy.sh
 chmod 644 notes.txt
 ```
 
-### Practical Guidance
+### Orientações práticas
 
-- `777` is usually too permissive and should be avoided unless there is a very specific reason
-- `755` is common for executable scripts and directories
-- `644` is common for regular text files and configuration files that should not be executable
+- `777` geralmente é permissivo demais; evite salvo necessidade específica
+- `755` é comum para scripts executáveis e diretórios
+- `644` é comum para arquivos de configuração e textos
 
 ---
 
-## 6. Using chown
+## 6. Usando chown
 
-The `chown` command changes file ownership.
+O comando `chown` altera o proprietário de arquivos.
 
-Example:
+Exemplo:
 
 ```bash
 chown user file.txt
 ```
 
-This changes the owner of `file.txt` to `user`.
+Isso muda o dono de `file.txt` para `user`.
 
-You can also change the owner and group together:
+Também é possível mudar dono e grupo:
 
 ```bash
 chown user:developers file.txt
 ```
 
-Common use cases:
+Casos de uso comuns:
 
-- fixing ownership after copying files with elevated privileges
-- assigning files to the correct service account
-- managing shared project directories
-
----
-
-## 7. Important Concepts
-
-### Root User
-
-The `root` user is the superuser in Linux.
-
-Root has broad control over the system and can usually bypass normal permission restrictions. Because of that, commands run as root must be used carefully.
-
-### File Security
-
-Permissions are one of the first layers of file security in Linux.
-
-If permissions are too open, unauthorized users may read, change, or execute files. If permissions are too restrictive, legitimate users or services may stop working.
-
-### Owner vs Group
-
-The owner defines the main user responsible for the file.
-
-The group makes it possible to share access with multiple users without assigning permissions individually to each one.
-
-This is especially useful in team environments, shared servers, and application directories.
-
-### Why Permissions Matter
-
-Permissions matter because they:
-
-- protect critical system files
-- prevent accidental changes
-- support multi-user environments
-- reduce security risks
-- control execution of scripts and programs
+- corrigir propriedade após copiar arquivos com privilégios elevados
+- atribuir arquivos à conta de serviço correta
+- gerenciar diretórios compartilhados
 
 ---
 
-## 8. Summary
+## 7. Conceitos importantes
 
-Linux permissions are essential for controlling access to files and directories.
+### Usuário root
 
-They are a fundamental skill for:
+O usuário `root` é o superusuário no Linux.
 
-- system administration
-- server management
-- automation
-- DevOps workflows
-- security
+Root tem amplo controle sobre o sistema e pode contornar restrições normais. Por isso, comandos executados como root devem ser usados com cautela.
 
-Understanding permissions helps you work more safely, troubleshoot access issues, and manage Linux systems with confidence.
+### Segurança de arquivos
+
+Permissões são uma das primeiras camadas de segurança em arquivos.
+
+Se permissões estiverem muito abertas, usuários não autorizados podem ler, alterar ou executar arquivos. Se estiverem muito restritivas, serviços legítimos podem falhar.
+
+### Dono vs Grupo
+
+O dono define o usuário principal responsável pelo arquivo.
+
+O grupo permite compartilhar acesso com vários usuários sem configurar permissões individualmente.
+
+Isso é útil em ambientes de equipe, servidores compartilhados e diretórios de aplicações.
+
+### Por que permissões importam
+
+Permissões importam porque:
+
+- protegem arquivos críticos
+- evitam alterações acidentais
+- suportam ambientes multiusuário
+- reduzem riscos de segurança
+- controlam execução de scripts e programas
+
+---
+
+## 8. Resumo
+
+As permissões no Linux são essenciais para controlar acesso a arquivos e diretórios.
+
+São uma habilidade fundamental para:
+
+- administração de sistemas
+- gerenciamento de servidores
+- automação
+- fluxos DevOps
+- segurança
+
+Entender permissões ajuda a trabalhar com mais segurança, solucionar problemas de acesso e administrar sistemas Linux com confiança.

@@ -1,115 +1,115 @@
-# File System (Filesystem)
+# Sistema de Arquivos
 
-This page explains how Linux organizes files and directories within the system.
+Esta página explica como o Linux organiza arquivos e diretórios no sistema.
 
-In Linux, everything is part of a single hierarchical structure that starts at `/`, known as the root directory.
-
----
-
-## 1. What Is the Filesystem?
-
-The filesystem is how Linux organizes:
-
-- files
-- directories
-- devices
-- system data
-
-Everything is stored inside a directory tree.
+No Linux, tudo faz parte de uma estrutura hierárquica única que começa em `/`, conhecida como diretório raiz.
 
 ---
 
-## 2. Root Directory (`/`)
+## 1. O que é o sistema de arquivos?
 
-The root directory is the starting point of the Linux filesystem.
+O sistema de arquivos é a forma como o Linux organiza:
+
+- arquivos
+- diretórios
+- dispositivos
+- dados do sistema
+
+Tudo é armazenado dentro de uma árvore de diretórios.
+
+---
+
+## 2. Diretório raiz (`/`)
+
+O diretório raiz é o ponto de partida da árvore do sistema de arquivos.
 
 ```text
 /
 ```
 
-All other directories exist inside it.
+Todos os outros diretórios existem dentro dele.
 
 ---
 
-## 3. Basic Linux Structure
+## 3. Estrutura básica do Linux
 
-Example:
+Exemplo:
 
 ```text
 /home/leticia/projects
 ```
 
-Structure:
+Estrutura:
 
-- `/` -> system root
-- `home` -> users' directory
-- `leticia` -> user directory
-- `projects` -> folder created by the user
+- `/` -> raiz do sistema
+- `home` -> diretórios dos usuários
+- `leticia` -> diretório do usuário
+- `projects` -> pasta criada pelo usuário
 
 ---
 
-## 4. Important Directories
+## 4. Diretórios importantes
 
 ### `/home`
 
-Stores user directories.
+Armazena os diretórios dos usuários.
 
-Example:
+Exemplo:
 
 ```text
 /home/leticia
 ```
 
-It is the user's main workspace.
+É o espaço de trabalho pessoal do usuário.
 
 ---
 
 ### `/etc`
 
-Contains system configuration files.
+Contém arquivos de configuração do sistema.
 
-Examples:
+Exemplos:
 
-- network configurations
-- service configurations
-- system configurations
+- configurações de rede
+- configurações de serviços
+- configurações gerais do sistema
 
 ---
 
 ### `/var`
 
-Stores variable system data.
+Armazena dados variáveis do sistema.
 
-Examples:
+Exemplos:
 
 - logs
 - cache
-- queues
-- temporary service data
+- filas
+- dados temporários de serviços
 
 ---
 
 ### `/tmp`
 
-Used for temporary files.
+Usado para arquivos temporários.
 
-Its contents may be automatically removed by the system.
+O conteúdo pode ser removido automaticamente pelo sistema.
 
 ---
 
 ### `/usr`
 
-Contains installed programs, libraries, and tools.
+Contém programas instalados, bibliotecas e ferramentas.
 
 ---
 
-### Other Common Directories
+### Outros diretórios comuns
 
 ### `/bin`
 
-Stores essential commands available to all users.
+Armazena comandos essenciais disponíveis para todos os usuários.
 
-Examples:
+Exemplos:
 
 - `ls`
 - `cp`
@@ -119,38 +119,38 @@ Examples:
 
 ### `/sbin`
 
-Stores system administration commands, usually used by administrators.
+Contém comandos de administração do sistema, normalmente usados por administradores.
 
 ---
 
 ### `/lib`
 
-Contains essential libraries used by programs in `/bin` and `/sbin`.
+Contém bibliotecas essenciais usadas pelos programas em `/bin` e `/sbin`.
 
 ---
 
 ### `/proc`
 
-It is a virtual filesystem with information about processes and the kernel.
+É um sistema de arquivos virtual com informações sobre processos e o kernel.
 
-Examples:
+Exemplos:
 
-- process status
-- CPU and memory information
+- status de processos
+- informações de CPU e memória
 
 ---
 
 ### `/dev`
 
-Represents devices as files (disks, terminals, USB devices, etc.).
+Representa dispositivos como arquivos (discos, terminais, dispositivos USB, etc.).
 
 ---
 
-## 5. Paths
+## 5. Caminhos (paths)
 
-A path represents the location of a file or directory.
+Um caminho representa a localização de um arquivo ou diretório.
 
-Example:
+Exemplo:
 
 ```text
 /home/leticia/file.txt
@@ -158,13 +158,13 @@ Example:
 
 ---
 
-## 6. Absolute vs Relative Path
+## 6. Caminho absoluto vs relativo
 
-### Absolute Path
+### Caminho absoluto
 
-Starts from the root `/`.
+Inicia a partir da raiz `/`.
 
-Example:
+Exemplo:
 
 ```text
 /home/leticia/projects
@@ -172,11 +172,11 @@ Example:
 
 ---
 
-### Relative Path
+### Caminho relativo
 
-Depends on the current directory.
+Depende do diretório atual.
 
-Example:
+Exemplo:
 
 ```text
 projects/file.txt
@@ -184,9 +184,9 @@ projects/file.txt
 
 ---
 
-## 7. Navigating the Filesystem
+## 7. Navegando pelo sistema de arquivos
 
-Common commands:
+Comandos comuns:
 
 ```bash
 pwd
@@ -194,7 +194,7 @@ ls
 cd
 ```
 
-Example:
+Exemplo:
 
 ```bash
 cd /home
@@ -205,24 +205,24 @@ pwd
 
 ---
 
-## 8. Important Concepts
+## 8. Conceitos importantes
 
-- Linux uses a single directory tree
-- Everything starts at `/`
-- Directories organize files and other directories
-- Users usually work inside `/home`
-- Important configurations are in `/etc`
+- O Linux usa uma única árvore de diretórios
+- Tudo começa em `/`
+- Diretórios organizam arquivos e outros diretórios
+- Usuários normalmente trabalham dentro de `/home`
+- Configurações importantes ficam em `/etc`
 
 ---
 
-## Summary
+## Resumo
 
-The Linux filesystem organizes all files and directories into a single hierarchical structure.
+O sistema de arquivos do Linux organiza todos os arquivos e diretórios em uma estrutura hierárquica única.
 
-Understanding the filesystem structure is essential for:
+Entender essa estrutura é essencial para:
 
-- navigation
-- administration
-- automation
-- server management
-- troubleshooting
+- navegação
+- administração
+- automação
+- gerenciamento de servidores
+- solução de problemas

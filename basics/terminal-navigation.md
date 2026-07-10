@@ -1,40 +1,39 @@
-# Terminal Navigation
+# Navegação no Terminal
 
-This page focuses on the practical commands used to move around the Linux filesystem and work comfortably in the terminal.
+Esta página foca em comandos práticos usados para navegar pelo sistema de arquivos e trabalhar confortavelmente no terminal.
 
-## 1. Current Location
+## 1. Localização atual
 
 ### `pwd`
 
-Prints the current working directory.
+Mostra o diretório de trabalho atual.
 
 ```bash
 pwd
 ```
 
-Use it whenever you want to confirm where you are in the filesystem.
+Use sempre que quiser confirmar onde está no sistema de arquivos.
 
-## 2. Listing Files and Directories
+## 2. Listar arquivos e diretórios
 
 ### `ls`
 
-Lists the contents of the current directory.
+Lista o conteúdo do diretório atual.
 
 ```bash
-
 ls
 ls -a
 ls -l
 ```
 
-Common options:
+Opções comuns:
 
-- `-a` includes hidden files
-- `-l` shows a detailed listing
+- `-a` inclui arquivos ocultos
+- `-l` mostra listagem detalhada
 
-Hidden files start with `.` and are not shown by default.
+Arquivos ocultos começam com `.` e não são mostrados por padrão.
 
-Example:
+Exemplo:
 
 ```bash
 touch .env
@@ -42,11 +41,11 @@ ls
 ls -a
 ```
 
-## 3. Changing Directories
+## 3. Mudando de diretório
 
 ### `cd`
 
-Moves you between directories.
+Move você entre diretórios.
 
 ```bash
 cd /etc
@@ -55,18 +54,18 @@ cd ~
 cd project-folder
 ```
 
-Use these patterns:
+Padrões de uso:
 
-- Absolute path: `cd /etc`
-- Parent directory: `cd ..`
-- Home directory: `cd ~`
-- Relative path: `cd project-folder`
+- Caminho absoluto: `cd /etc`
+- Diretório pai: `cd ..`
+- Diretório home: `cd ~`
+- Caminho relativo: `cd project-folder`
 
-## 4. Creating Practice Space
+## 4. Criando espaço de prática
 
 ### `mkdir`
 
-Creates directories.
+Cria diretórios.
 
 ```bash
 mkdir practice
@@ -75,7 +74,7 @@ mkdir docs
 
 ### `touch`
 
-Creates empty files.
+Cria arquivos vazios.
 
 ```bash
 touch notes.txt
@@ -83,19 +82,19 @@ touch file1.txt
 touch .hidden.txt
 ```
 
-## 5. Clearing the Terminal
+## 5. Limpar o terminal
 
 ### `clear`
 
-Clears the visible terminal output so you can start with a clean screen.
+Limpa a saída visível do terminal para começar com a tela limpa.
 
 ```bash
 clear
 ```
 
-## 6. Navigation Workflows
+## 6. Fluxos de navegação
 
-### Explore a directory
+### Explorar um diretório
 
 ```bash
 pwd
@@ -105,7 +104,7 @@ pwd
 ls -a
 ```
 
-### Create a workspace and move into it
+### Criar um workspace e entrar nele
 
 ```bash
 mkdir linux-practice
@@ -113,7 +112,7 @@ cd linux-practice
 pwd
 ```
 
-### Create nested directories while moving through them
+### Criar diretórios aninhados e navegar entre eles
 
 ```bash
 mkdir practice
@@ -124,9 +123,9 @@ pwd
 cd ..
 ```
 
-## 7. Example Session
+## 7. Sessão de exemplo
 
-Run these commands in order:
+Execute estes comandos em sequência:
 
 ```bash
 pwd
@@ -144,11 +143,11 @@ cd ..
 clear
 ```
 
-What this shows:
+O que isso demonstra:
 
-- `pwd` confirms your location
-- `mkdir` creates a working directory
-- `touch` creates files to practice with
-- `ls` and `ls -a` show visible and hidden content
-- `cd` moves through the directory tree
-- `clear` resets the screen for the next step
+- `pwd` confirma sua localização
+- `mkdir` cria um diretório de trabalho
+- `touch` cria arquivos para praticar
+- `ls` e `ls -a` mostram conteúdo visível e oculto
+- `cd` navega pela árvore de diretórios
+- `clear` limpa a tela para o próximo passo

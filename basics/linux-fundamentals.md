@@ -1,49 +1,49 @@
-# Linux Fundamentals
+# Fundamentos do Linux
 
-Linux is an open-source operating system used on servers, desktops, cloud platforms, and embedded devices. It is valued for stability, security, and flexibility.
+Linux é um sistema operacional open-source usado em servidores, desktops, plataformas de nuvem e dispositivos embarcados. É valorizado por sua estabilidade, segurança e flexibilidade.
 
-## 1. What Linux Is
+## 1. O que é o Linux
 
-Linux is the foundation of many operating environments. It powers everything from developer laptops to large-scale infrastructure.
+O Linux é a base de muitos ambientes operacionais. Ele alimenta desde laptops de desenvolvedores até infraestruturas de grande escala.
 
-At a high level, Linux gives you:
+Em um nível geral, o Linux fornece:
 
-- A multitasking operating system
-- A consistent way to manage hardware and software
-- A command-line oriented workflow that scales well across systems
+- Um sistema operacional multitarefa
+- Uma forma consistente de gerenciar hardware e software
+- Um fluxo de trabalho orientado à linha de comando que escala bem entre sistemas
 
-## 2. Kernel vs Distributions
+## 2. Kernel vs Distribuições
 
-The Linux kernel is the core of the operating system. It manages hardware, memory, processes, and system resources.
+O kernel do Linux é o núcleo do sistema operacional. Ele gerencia hardware, memória, processos e recursos do sistema.
 
-A Linux distribution combines the kernel with user-space tools, package management, and often a desktop environment. In practice, the distribution is what most people install and use.
+Uma distribuição Linux combina o kernel com ferramentas de espaço de usuário, gerenciamento de pacotes e, frequentemente, um ambiente gráfico. Na prática, a distribuição é o que a maioria das pessoas instala e usa.
 
-Common ideas to remember:
+Ideias comuns para lembrar:
 
-- The kernel is the low-level core
-- A distribution is the full Linux-based system
-- Different distributions package the same core ideas in different ways
+- O kernel é o núcleo de baixo nível
+- Uma distribuição é o sistema completo baseado em Linux
+- Diferentes distribuições empacotam as mesmas ideias centrais de formas diferentes
 
 ## 3. Terminal vs Shell
 
-The terminal is the interface you use to interact with the system in text form.
+O terminal é a interface que você usa para interagir com o sistema em modo texto.
 
-The shell is the program that interprets what you type and turns it into actions.
+O shell é o programa que interpreta o que você digita e transforma em ações.
 
-The relationship is simple:
+A relação é simples:
 
-- Terminal: the window or environment
-- Shell: the command interpreter inside it
+- Terminal: a janela ou ambiente
+- Shell: o interpretador de comandos dentro dele
 
-## 4. Filesystem Basics
+## 4. Noções básicas do sistema de arquivos
 
-Linux organizes data in a single hierarchical filesystem tree rooted at `/`.
+O Linux organiza os dados em uma única árvore hierárquica de sistema de arquivos com raiz em `/`.
 
-Files and directories are arranged into paths, and each path represents a location in that tree.
+Arquivos e diretórios se organizam em caminhos, e cada caminho representa uma localização nessa árvore.
 
-Concepts to know:
+Conceitos a conhecer:
 
-- The root directory is `/`
-- Directories contain files and other directories
-- Paths can be absolute or relative
-- The home directory is the main working area for a user
+- O diretório raiz é `/`
+- Diretórios contêm arquivos e outros diretórios
+- Caminhos podem ser absolutos ou relativos
+- O diretório home é a área principal de trabalho para um usuário

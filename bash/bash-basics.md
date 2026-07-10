@@ -1,75 +1,73 @@
-# Bash Basics
+# Fundamentos do Bash
 
-Bash is one of the most important components of Linux.
+O Bash é um dos componentes mais importantes do Linux.
 
-It is used to:
+É usado para:
 
-- run commands
-- automate tasks
-- create scripts
-- manage systems
+- executar comandos
+- automatizar tarefas
+- criar scripts
+- gerenciar sistemas
 
-Learning Bash is essential for:
+Aprender Bash é essencial para:
 
 - Linux
-- System Administration
+- Administração de Sistemas
 - DevOps
-- automation
-- servers
+- automação
+- servidores
 
 ---
 
-# 1. What Is Bash?
+## 1. O que é o Bash?
 
-Bash stands for:
+Bash significa:
 
 ```text
 Bourne Again Shell
 ```
 
-It is a Linux shell.
+É um shell do Linux.
 
-A shell is the program responsible for:
+Um shell é o programa responsável por:
 
-- interpreting commands
-- executing actions on the system
-- connecting the user to the operating system
-
----
-
-# 2. Terminal vs Shell
-
-## Terminal
-
-It is the interface where you type commands.
+- interpretar comandos
+- executar ações no sistema
+- conectar o usuário ao sistema operacional
 
 ---
 
-## Shell
+## 2. Terminal vs Shell
 
-It is the interpreter that executes the commands you type.
+### Terminal
+
+É a interface onde você digita comandos.
+
+### Shell
+
+É o interpretador que executa os comandos digitados.
 
 ---
 
-# Simple Summary
+## Resumo simples
 
 ```text
 Terminal = interface
-Shell = command interpreter
-Bash = a Linux shell
+Shell = interpretador de comandos
+Bash = um shell do Linux
 ```
 
 ---
 
-# 3. Checking the Current Shell
+## 3. Verificando o shell atual
 
-Command:
+Comando:
 
 ```bash
 echo $SHELL
 ```
 
-Example output:
+Exemplo de saída:
 
 ```bash
 /bin/bash
@@ -77,11 +75,11 @@ Example output:
 
 ---
 
-# 4. Running Commands
+## 4. Executando comandos
 
-Bash executes commands typed in the terminal.
+O Bash executa comandos digitados no terminal.
 
-Example:
+Exemplo:
 
 ```bash
 pwd
@@ -89,45 +87,45 @@ ls
 whoami
 ```
 
-Each command performs an action on the system.
+Cada comando executa uma ação no sistema.
 
 ---
 
-# 5. The `echo` Command
+## 5. Comando `echo`
 
-`echo` displays messages in the terminal.
+`echo` exibe mensagens no terminal.
 
-Example:
+Exemplo:
 
 ```bash
-echo "Hello Linux"
+echo "Olá Linux"
 ```
 
-Output:
+Saída:
 
 ```text
-Hello Linux
+Olá Linux
 ```
 
 ---
 
-# 6. Variables
+## 6. Variáveis
 
-Variables store temporary values.
+Variáveis armazenam valores temporários.
 
-Example:
-
-```bash
-name="Leticia"
-```
-
-To access the value:
+Exemplo:
 
 ```bash
-echo $name
+nome="Leticia"
 ```
 
-Output:
+Para acessar o valor:
+
+```bash
+echo $nome
+```
+
+Saída:
 
 ```text
 Leticia
@@ -135,58 +133,58 @@ Leticia
 
 ---
 
-# 7. User Input (`read`)
+## 7. Entrada do usuário (`read`)
 
-The `read` command receives information typed by the user.
+O comando `read` recebe informação digitada pelo usuário.
 
-Example:
+Exemplo:
 
 ```bash
-read name
-echo $name
+read nome
+echo $nome
 ```
 
-Bash stores the typed value in the `name` variable.
+O Bash armazena o valor digitado na variável `nome`.
 
 ---
 
-# 8. Bash Scripts
+## 8. Scripts Bash
 
-A Bash script is a file containing multiple commands.
+Um script Bash é um arquivo contendo vários comandos.
 
-Example:
+Exemplo:
 
 ```bash
 #!/bin/bash
 
-echo "Starting script"
+echo "Iniciando script"
 pwd
 whoami
 ```
 
 ---
 
-# 9. Shebang (`#!/bin/bash`)
+## 9. Shebang (`#!/bin/bash`)
 
-The first line of the script:
+A primeira linha do script:
 
 ```bash
 #!/bin/bash
 ```
 
-tells the system that the script must be executed using Bash.
+indica que o script deve ser executado usando o Bash.
 
 ---
 
-# 10. Running Scripts
+## 10. Executando scripts
 
-First:
+Primeiro:
 
 ```bash
 chmod +x script.sh
 ```
 
-Then:
+Depois:
 
 ```bash
 ./script.sh
@@ -194,26 +192,26 @@ Then:
 
 ---
 
-# 11. Conditional Structures (`if`)
+## 11. Estruturas condicionais (`if`)
 
-They allow you to make decisions.
+Permitem tomar decisões.
 
-Example:
+Exemplo:
 
 ```bash
 if [ 5 -gt 3 ]
 then
-	echo "True"
+	echo "Verdadeiro"
 fi
 ```
 
 ---
 
-# 12. Loops
+## 12. Loops
 
-Loops are used for repetition.
+Loops são usados para repetição.
 
-Example:
+Exemplo:
 
 ```bash
 for i in 1 2 3
@@ -222,7 +220,7 @@ do
 done
 ```
 
-Output:
+Saída:
 
 ```text
 1
@@ -232,40 +230,40 @@ Output:
 
 ---
 
-# 13. Important Concepts
+## 13. Conceitos importantes
 
-- Bash is a Linux shell
-- Scripts automate tasks
-- Variables store data
-- `echo` displays messages
-- `read` receives input
-- `if` creates conditions
-- Loops execute repetitions
+- Bash é um shell do Linux
+- Scripts automatizam tarefas
+- Variáveis armazenam dados
+- `echo` exibe mensagens
+- `read` recebe entrada
+- `if` cria condições
+- Loops executam repetições
 
 ---
 
-# 14. Real-World Bash Applications
+## 14. Aplicações reais do Bash
 
-Bash is widely used for:
+O Bash é amplamente usado para:
 
-- server automation
+- automação de servidores
 - backups
-- deployments
-- monitoring
-- Linux administration
-- DevOps scripts
-- scheduled tasks with cron
+- deploys
+- monitoramento
+- administração Linux
+- scripts DevOps
+- tarefas agendadas com cron
 
 ---
 
-# 15. Final Summary
+## 15. Resumo final
 
-Bash is one of the most important tools in the Linux ecosystem.
+O Bash é uma das ferramentas mais importantes no ecossistema Linux.
 
-Learning Bash allows you to:
+Aprender Bash permite:
 
-- automate tasks
-- manage systems
-- create scripts
-- work with servers
-- grow into DevOps and infrastructure roles
+- automatizar tarefas
+- gerenciar sistemas
+- criar scripts
+- trabalhar com servidores
+- avançar para funções em DevOps e infraestrutura

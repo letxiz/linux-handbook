@@ -1,160 +1,160 @@
-# Conditionals in Bash
+# Condicionais em Bash
 
-Conditionals are used to make decisions in Bash scripts.
+Condicionais são usadas para tomar decisões em scripts Bash.
 
-They allow the system to execute different commands depending on a condition.
+Elas permitem que o sistema execute comandos diferentes dependendo de uma condição.
 
-Think of it like this:
+Pense assim:
 
-If something happens,
-then do this.
+Se algo acontecer,
+então faça isto.
 
-## Basic `if` Structure
+## Estrutura básica `if`
 
 ```bash
-if [ condition ]
+if [ condição ]
 then
-	command
+	comando
 fi
 ```
 
-## Simple Example
+## Exemplo simples
 
 ```bash
 if [ 5 -gt 3 ]
 then
-	echo "True"
+	echo "Verdadeiro"
 fi
 ```
 
-Explanation:
+Explicação:
 
-- `5 -gt 3`: checks whether 5 is greater than 3
-- `echo`: prints a message
-- `fi`: closes the `if` block
+- `5 -gt 3`: verifica se 5 é maior que 3
+- `echo`: imprime uma mensagem
+- `fi`: fecha o bloco `if`
 
-## Common Comparisons
+## Comparações comuns
 
-| Operator | Meaning |
+| Operador | Significado |
 | --- | --- |
-| `-eq` | equal to |
-| `-ne` | not equal to |
-| `-gt` | greater than |
-| `-lt` | less than |
-| `-ge` | greater than or equal to |
-| `-le` | less than or equal to |
+| `-eq` | igual a |
+| `-ne` | diferente de |
+| `-gt` | maior que |
+| `-lt` | menor que |
+| `-ge` | maior ou igual |
+| `-le` | menor ou igual |
 
-## Examples
+## Exemplos
 
-Equal:
+Igualdade:
 
 ```bash
 if [ 10 -eq 10 ]
 then
-	echo "Equal"
+	echo "Igual"
 fi
 ```
 
-Greater than:
+Maior que:
 
 ```bash
 if [ 20 -gt 10 ]
 then
-	echo "Greater"
+	echo "Maior"
 fi
 ```
 
-Different:
+Diferente:
 
 ```bash
 if [ 5 -ne 3 ]
 then
-	echo "Different"
+	echo "Diferente"
 fi
 ```
 
 ## `if` + `else`
 
-`else` executes an alternative action when the condition is false.
+`else` executa uma ação alternativa quando a condição for falsa.
 
 ```bash
 if [ 5 -gt 10 ]
 then
-	echo "True"
+	echo "Verdadeiro"
 else
-	echo "False"
+	echo "Falso"
 fi
 ```
 
 ## `if` + `elif`
 
-Used for multiple conditions.
+Usado para múltiplas condições.
 
 ```bash
 if [ "$age" -lt 18 ]
 then
-	echo "Minor"
+	echo "Menor"
 elif [ "$age" -ge 18 ]
 then
-	echo "Adult"
+	echo "Adulto"
 fi
 ```
 
-## Comparing Strings
+## Comparando strings
 
-Example:
+Exemplo:
 
 ```bash
 name="Leticia"
 
 if [ "$name" = "Leticia" ]
 then
-	echo "Correct"
+	echo "Correto"
 fi
 ```
 
-## Receiving Input with `read`
+## Recebendo entrada com `read`
 
 ```bash
 read age
 
 if [ "$age" -ge 18 ]
 then
-	echo "Adult"
+	echo "Adulto"
 else
-	echo "Minor"
+	echo "Menor"
 fi
 ```
 
-## Important Concepts
+## Conceitos importantes
 
-- `if` creates conditions
-- `then` executes commands
-- `else` executes an alternative
-- `elif` adds multiple conditions
-- `fi` closes the block
+- `if` cria condições
+- `then` executa comandos
+- `else` executa alternativa
+- `elif` adiciona condições
+- `fi` fecha o bloco
 
-## Quick Summary
+## Resumo rápido
 
-- `if` = condition
-- `then` = execute action
-- `else` = alternative
-- `elif` = new condition
-- `fi` = end of `if`
+- `if` = condição
+- `then` = executar ação
+- `else` = alternativa
+- `elif` = nova condição
+- `fi` = fim do `if`
 
-## Real-World Applications
+## Aplicações reais
 
-Conditionals are widely used in:
+Condicionais são amplamente usadas em:
 
-- automation
-- server scripts
-- user validation
+- automação
+- scripts de servidor
+- validação de usuários
 - backups
-- monitoring
-- deployments
-- DevOps workflows
+- monitoramento
+- deploys
+- fluxos DevOps
 
-## Simple Real-World Example
+## Exemplo simples de validação
 
 ```bash
 #!/bin/bash
@@ -163,10 +163,10 @@ read password
 
 if [ "$password" = "linux123" ]
 then
-	echo "Access granted"
+	echo "Acesso permitido"
 else
-	echo "Access denied"
+	echo "Acesso negado"
 fi
 ```
 
-This creates a simple validation flow using a condition.
+Isso cria um fluxo simples de validação usando condicional.

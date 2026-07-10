@@ -1,75 +1,75 @@
-# Users and Groups
+# Usuários e Grupos
 
-Linux is a multi-user operating system.
+O Linux é um sistema multiusuário.
 
-This means that multiple people can use the same system, each with their own permissions and access levels.
+Isso significa que várias pessoas podem usar o mesmo sistema, cada uma com suas permissões e níveis de acesso.
 
-Managing users and groups is one of the foundations of security and administration in Linux.
-
----
-
-## 1. What Are Users?
-
-A user represents an account inside the system.
-
-Each user has:
-
-- name
-- password
-- permissions
-- home directory
-- unique identifier
-
-Examples:
-
-- regular user
-- administrator
-- system service user
+Gerenciar usuários e grupos é uma das bases da segurança e administração no Linux.
 
 ---
 
-## 2. What Are Groups?
+## 1. O que são usuários?
 
-Groups are used to organize users.
+Um usuário representa uma conta no sistema.
 
-They help control:
+Cada usuário possui:
 
-- permissions
-- access
-- shared files
-- work environments
+- nome
+- senha
+- permissões
+- diretório home
+- identificador único
 
-Instead of configuring permissions user by user, Linux can apply permissions to an entire group.
+Exemplos:
+
+- usuário comum
+- administrador
+- usuário de serviço do sistema
 
 ---
 
-## 3. Simple Example
+## 2. O que são grupos?
 
-User:
+Grupos são usados para organizar usuários.
+
+Eles ajudam a controlar:
+
+- permissões
+- acesso
+- arquivos compartilhados
+- ambientes de trabalho
+
+Em vez de configurar permissões usuário a usuário, o Linux permite aplicar permissões a todo um grupo.
+
+---
+
+## 3. Exemplo simples
+
+Usuário:
 
 ```text
 leticia
 ```
 
-Group:
+Grupo:
 
 ```text
 developers
 ```
 
-All users in the `developers` group can share certain access rights and permissions.
+Todos os usuários do grupo `developers` podem compartilhar certos direitos e permissões.
 
 ---
 
-## 4. `whoami` Command
+## 4. Comando `whoami`
 
-Shows the currently logged-in user.
+Mostra o usuário atualmente logado.
 
 ```bash
 whoami
 ```
 
-Example output:
+Exemplo de saída:
 
 ```text
 leticia
@@ -77,15 +77,15 @@ leticia
 
 ---
 
-## 5. `id` Command
+## 5. Comando `id`
 
-Shows complete information about the user.
+Mostra informações completas sobre o usuário.
 
 ```bash
 id
 ```
 
-Example:
+Exemplo:
 
 ```text
 uid=1000(leticia) gid=1000(leticia) groups=1000(leticia),27(sudo)
@@ -93,79 +93,79 @@ uid=1000(leticia) gid=1000(leticia) groups=1000(leticia),27(sudo)
 
 ---
 
-## 6. Understanding UID and GID
+## 6. Entendendo UID e GID
 
 ### UID (User ID)
 
-This is the unique identifier for the user.
+É o identificador único do usuário.
 
-Each user has a different UID.
+Cada usuário tem um UID diferente.
 
 ---
 
 ### GID (Group ID)
 
-This is the identifier of the user's primary group.
+É o identificador do grupo primário do usuário.
 
 ---
 
-## 7. Home Directory
+## 7. Diretório home
 
-Each user has a personal directory inside:
+Cada usuário tem um diretório pessoal em:
 
 ```text
 /home
 ```
 
-Example:
+Exemplo:
 
 ```text
 /home/leticia
 ```
 
-This directory usually stores:
+Esse diretório normalmente armazena:
 
-- personal files
-- projects
-- user settings
-
----
-
-## 8. Root User
-
-The `root` user is the Linux system administrator.
-
-It has full control over:
-
-- files
-- users
-- permissions
-- services
-- system settings
-
-Root can modify any part of the system.
+- arquivos pessoais
+- projetos
+- configurações do usuário
 
 ---
 
-## 9. `sudo` Command
+## 8. Usuário root
 
-`sudo` allows you to run commands with administrative privileges.
+O usuário `root` é o administrador do sistema Linux.
 
-Example:
+Ele tem controle total sobre:
+
+- arquivos
+- usuários
+- permissões
+- serviços
+- configurações do sistema
+
+Root pode modificar qualquer parte do sistema.
+
+---
+
+## 9. Comando `sudo`
+
+`sudo` permite executar comandos com privilégios administrativos.
+
+Exemplo:
 
 ```bash
 sudo apt update
 ```
 
-The system may ask for the user's password to confirm the action.
+O sistema pode pedir a senha do usuário para confirmar a ação.
 
 ---
 
-## 10. Creating Users
+## 10. Criando usuários
 
 ### `useradd`
 
-Creates a new user.
+Cria um novo usuário.
 
 ```bash
 sudo useradd username
@@ -173,11 +173,11 @@ sudo useradd username
 
 ---
 
-## 11. Checking Groups
+## 11. Verificando grupos
 
 ### `groups`
 
-Shows the groups of the current user.
+Mostra os grupos do usuário atual.
 
 ```bash
 groups
@@ -185,36 +185,36 @@ groups
 
 ---
 
-## 12. Important Concepts
+## 12. Conceitos importantes
 
-- Linux is a multi-user system
-- Each user has specific permissions
-- Groups make access management easier
-- Root has full control of the system
-- `sudo` grants temporary administrative privileges
+- O Linux é um sistema multiusuário
+- Cada usuário tem permissões específicas
+- Grupos facilitam o gerenciamento de acesso
+- Root tem controle total do sistema
+- `sudo` concede privilégios temporários
 
 ---
 
-## 13. Quick Summary
+## 13. Resumo rápido
 
-| Concept | Meaning |
+| Conceito | Significado |
 | --- | --- |
-| User | system account |
-| Group | set of users |
-| UID | user identifier |
-| GID | group identifier |
-| Root | system administrator |
-| sudo | run commands as administrator |
+| Usuário | conta do sistema |
+| Grupo | conjunto de usuários |
+| UID | identificador do usuário |
+| GID | identificador do grupo |
+| Root | administrador do sistema |
+| sudo | executar comandos como administrador |
 
 ---
 
-## Final Summary
+## Sumário final
 
-Users and Groups are fundamental for:
+Usuários e grupos são fundamentais para:
 
-- security
-- access control
-- system administration
-- Linux servers
-- automation
-- DevOps environments
+- segurança
+- controle de acesso
+- administração do sistema
+- servidores Linux
+- automação
+- ambientes DevOps

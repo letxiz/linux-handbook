@@ -171,21 +171,81 @@ Cria um novo usuário.
 sudo useradd username
 ```
 
----
-
-## 11. Verificando grupos
-
-### `groups`
-
-Mostra os grupos do usuário atual.
+Na prática, use as opções que criam o diretório home e definem o shell:
 
 ```bash
-groups
+sudo useradd -m -s /bin/bash username
+sudo passwd username
+```
+
+### `adduser` (Debian/Ubuntu)
+
+Versão interativa e mais amigável: cria home, define senha e dados em um único passo.
+
+```bash
+sudo adduser username
 ```
 
 ---
 
-## 12. Conceitos importantes
+## 11. Gerenciando usuários no dia a dia
+
+| Tarefa | Comando |
+| --- | --- |
+| Definir/alterar senha | `sudo passwd username` |
+| Alterar a própria senha | `passwd` |
+| Adicionar a um grupo (sem remover dos outros) | `sudo usermod -aG grupo username` |
+| Dar acesso ao `sudo` (Ubuntu) | `sudo usermod -aG sudo username` |
+| Dar acesso ao `sudo` (RHEL/Fedora) | `sudo usermod -aG wheel username` |
+| Alterar o shell | `sudo usermod -s /bin/bash username` |
+| Bloquear conta | `sudo usermod -L username` |
+| Desbloquear conta | `sudo usermod -U username` |
+| Remover usuário | `sudo userdel username` |
+| Remover usuário e home | `sudo userdel -r username` |
+| Ver validade da senha | `sudo chage -l username` |
+| Trocar para outro usuário | `su - username` |
+| Executar comando como outro usuário | `sudo -u www-data comando` |
+
+> ⚠️ Sempre use `-aG` com `usermod`. Apenas `-G` **substitui** todos os grupos do usuário.
+
+Após adicionar um usuário a um grupo, ele precisa sair e entrar novamente (ou usar `newgrp grupo`) para a mudança valer.
+
+---
+
+## 12. Gerenciando grupos
+
+```bash
+groups                       # grupos do usuário atual
+groups username              # grupos de outro usuário
+sudo groupadd devs           # criar grupo
+sudo gpasswd -d username devs   # remover usuário do grupo
+sudo groupdel devs           # apagar grupo
+getent group devs            # membros do grupo
+```
+
+---
+
+## Arquivos importantes
+
+| Arquivo | Conteúdo |
+| --- | --- |
+| `/etc/passwd` | Lista de usuários (nome, UID, GID, home, shell) |
+| `/etc/shadow` | Senhas criptografadas (somente root) |
+| `/etc/group` | Lista de grupos e membros |
+| `/etc/sudoers` | Regras do sudo (edite **apenas** com `sudo visudo`) |
+
+Consultas úteis:
+
+```bash
+getent passwd username       # dados de um usuário
+cut -d: -f1 /etc/passwd      # lista todos os usuários
+who                          # quem está logado
+last                         # histórico de logins
+```
+
+---
+
+## 13. Conceitos importantes
 
 - O Linux é um sistema multiusuário
 - Cada usuário tem permissões específicas
@@ -195,7 +255,7 @@ groups
 
 ---
 
-## 13. Resumo rápido
+## 14. Resumo rápido
 
 | Conceito | Significado |
 | --- | --- |

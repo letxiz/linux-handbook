@@ -1,0 +1,6 @@
+# Normaliza finais de linha no repositório
+* text=auto
+
+# Scripts shell precisam de LF para rodar no Linux,
+# mesmo quando o repositório é clonado no Windows
+*.sh text eol=lf

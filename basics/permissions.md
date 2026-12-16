@@ -234,6 +234,73 @@ Casos de uso comuns:
 
 ---
 
+## 6.1 Comandos do dia a dia
+
+Alterar recursivamente (diretório e tudo dentro dele):
+
+```bash
+sudo chown -R www-data:www-data /var/www/site
+sudo chmod -R 755 /var/www/site
+```
+
+Padrão seguro para sites: diretórios `755` e arquivos `644`.
+
+```bash
+sudo find /var/www/site -type d -exec chmod 755 {} +
+sudo find /var/www/site -type f -exec chmod 644 {} +
+```
+
+Tornar um script executável:
+
+```bash
+chmod +x script.sh
+./script.sh
+```
+
+Alterar só o grupo:
+
+```bash
+sudo chgrp devs relatorio.txt
+```
+
+Arquivos sensíveis:
+
+```bash
+chmod 600 ~/.ssh/id_ed25519     # chave privada: só o dono lê/escreve
+chmod 700 ~/.ssh
+chmod 600 .env                  # arquivos com senhas
+```
+
+### `umask` — permissão padrão de novos arquivos
+
+```bash
+umask          # normalmente 0022 → arquivos 644, diretórios 755
+umask 027      # novos arquivos sem acesso para "outros"
+```
+
+### Permissões especiais
+
+| Permissão | Numérico | Efeito | Exemplo |
+| --- | --- | --- | --- |
+| SUID | `4000` | Executa com as permissões do dono | `/usr/bin/passwd` |
+| SGID | `2000` | Em diretórios, novos arquivos herdam o grupo | pastas compartilhadas |
+| Sticky bit | `1000` | Só o dono apaga seus arquivos | `/tmp` |
+
+```bash
+sudo chmod g+s /srv/compartilhado    # SGID em diretório de equipe
+sudo chmod +t /srv/publico           # sticky bit
+```
+
+### Diagnóstico de "Permission denied"
+
+```bash
+ls -l arquivo
+namei -l /var/www/site/index.html   # mostra a permissão de cada diretório do caminho
+id                                  # seus grupos
+```
+
+---
+
 ## 7. Conceitos importantes
 
 ### Usuário root
